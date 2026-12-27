@@ -1,0 +1,60 @@
+# Ghostty configuration
+# Format: key = value (one per line). Lines starting with # are comments.
+# Full reference: https://ghostty.org/docs/config  —  or run: ghostty +show-config --default --docs
+# Reload after editing with Cmd+Shift+, (no restart needed).
+
+# --- Appearance ---
+theme = Vercel
+# List built-in themes with: ghostty +list-themes
+
+# Load custom theme file (the leading ? makes it optional — no error if missing)
+config-file = ?auto/theme.ghostty
+
+background-opacity = 1.0
+# background-blur = 20            # macOS only; uncomment to blur behind a translucent bg
+
+# --- Font ---
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+# adjust-cell-height = 10%        # extra line spacing, if you want it
+
+# --- Window ---
+window-padding-x = 8
+window-padding-y = 8
+# restore windows/tabs on relaunch
+window-save-state = always
+# native tabs in the title bar
+macos-titlebar-style = tabs
+# window-decoration = true
+# Make the LEFT Option key send Alt (so Zellij's Alt-* bindings work).
+# The RIGHT Option key still types special characters (accents, #, etc.).
+macos-option-as-alt = left
+
+# --- Mouse ---
+# Hide the pointer while typing; it reappears on mouse movement.
+mouse-hide-while-typing = true
+
+# --- Cursor ---
+cursor-style = block
+cursor-style-blink = true
+
+# --- Scrollback ---
+# scrollback size in bytes
+scrollback-limit = 10000000
+
+# --- Quick Terminal (Quake-style dropdown) ---
+# Global hotkey works even when Ghostty isn't focused (requires macOS
+# Accessibility permission — see note below). Toggle with Cmd+`
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+# Hide the dropdown automatically when it loses focus
+quick-terminal-autohide = true
+
+# --- Keybinds ---
+keybind = cmd+shift+r=reload_config
+# keybind = cmd+enter=toggle_fullscreen
+# More actions: https://ghostty.org/docs/config/keybind
+
+# --- Shell ---
+# shell-integration = detect      # auto-detected by default
